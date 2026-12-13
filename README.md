@@ -128,3 +128,8 @@ docker compose up --build
 ```
 
 Then open http://localhost:4627 or use the port you set in `APP_PORT`.
+
+## Licence
+
+Copyright © 2026 M-C Pronovost.  
+Distribué sous licence [GNU GPLv3](LICENSE).
