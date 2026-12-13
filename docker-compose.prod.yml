@@ -2,7 +2,6 @@ name: "mokpbb"
 
 services:
   db:
-    container_name: "mokpbb-db"
     profiles: ["default"]
     image: "postgres:18-alpine"
     restart: "unless-stopped"
@@ -18,7 +17,6 @@ services:
       retries: 10
 
   migrate:
-    container_name: "mokpbb-migrate"
     build:
       context: "./backend"
       target: "build"
@@ -31,7 +29,6 @@ services:
         required: false
 
   backend:
-    container_name: "mokpbb-backend"
     build:
       context: "./backend"
       target: "prod"
@@ -47,7 +44,6 @@ services:
       retries: 5
 
   frontend:
-    container_name: "mokpbb-frontend"
     build:
       context: "./frontend"
       target: "prod"

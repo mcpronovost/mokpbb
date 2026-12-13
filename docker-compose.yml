@@ -2,7 +2,6 @@ name: "mokpbb-dev"
 
 services:
   db:
-    container_name: "mokpbb-db"
     image: "postgres:18-alpine"
     environment:
       POSTGRES_USER: "${POSTGRES_USER}"
@@ -18,7 +17,6 @@ services:
       retries: 10
 
   backend:
-    container_name: "mokpbb-backend"
     build:
       context: "./backend"
       target: "dev"
@@ -35,7 +33,6 @@ services:
         condition: "service_healthy"
 
   frontend:
-    container_name: "mokpbb-frontend"
     build:
       context: "./frontend"
       target: "dev"
