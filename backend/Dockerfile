@@ -3,7 +3,7 @@ WORKDIR /app
 RUN apk add --no-cache openssl
 
 FROM base AS deps
-COPY package*.json ./
+COPY package.json package-lock.json ./
 RUN npm ci
 
 FROM deps AS dev
@@ -18,9 +18,9 @@ RUN npm run build
 
 FROM base AS prod
 ENV NODE_ENV="production"
-COPY package*.json ./
+COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 COPY --from=build /app/dist ./dist
 USER node
 EXPOSE 3000
-CMD ["node", "dist/index.js"]
+CMD ["node", "--max-old-space-size=512", "dist/src/index.js"]

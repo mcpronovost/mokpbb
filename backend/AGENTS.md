@@ -30,11 +30,11 @@ All source paths below are relative to `backend/` unless specified otherwise.
 
 # File naming
 
-- `<module>.controllers.js`
-- `<module>.inputs.js`
-- `<module>.outputs.js`
-- `<module>.routes.js`
-- `<module>.services.js`
+- `<module>.controllers.ts`
+- `<module>.inputs.ts`
+- `<module>.outputs.ts`
+- `<module>.routes.ts`
+- `<module>.services.ts`
 
 Follow existing naming, directory and module conventions.
 
