@@ -12,7 +12,7 @@ services:
     volumes:
       - "db_data:/var/lib/postgresql"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: "5s"
       retries: 10
 
@@ -38,6 +38,10 @@ services:
     depends_on:
       migrate:
         condition: "service_completed_successfully"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: "10s"
+      retries: 5
 
   frontend:
     build:
@@ -47,7 +51,8 @@ services:
     ports:
       - "127.0.0.1:${APP_PORT:-4627}:80"
     depends_on:
-      - "backend"
+      backend:
+        condition: "service_healthy"
 
 volumes:
   db_data:
