@@ -1,7 +1,26 @@
 {
   "name": "mokpbb-backend",
+  "description": "Backend for mokpBB, an open-source, modern, self-hostable forum.",
+  "version": "0.1.0",
   "private": true,
+  "homepage": "https://github.com/mcpronovost/mokpbb",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mcpronovost/mokpbb.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mcpronovost/mokpbb/issues"
+  },
+  "author": {
+    "name": "M-C Pronovost",
+    "email": "mcpronovostkurkiency@gmail.com",
+    "url": "https://github.com/mcpronovost"
+  },
+  "license": "GPL-3.0-or-later",
   "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "scripts": {
     "build": "tsc",
     "start": "node --max-old-space-size=512 dist/src/index.js",
